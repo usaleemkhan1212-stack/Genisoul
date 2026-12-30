@@ -29,35 +29,25 @@ export function Footer() {
       <Container size="wide" className="py-16 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Wordmark variant="type" tone="ivory" />
+            <Wordmark tone="ivory" className="h-12 sm:h-14" />
             <p className="mt-5 font-serif text-xl text-sage-light">{site.tagline}</p>
             <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-ivory/75">{site.description}</p>
             <ul className="mt-7 flex gap-3" aria-label="Social media">
-              {site.social.map((s) => {
-                return (
+              {site.social
+                .filter((s) => s.href)
+                .map((s) => (
                   <li key={s.label}>
-                    {s.href ? (
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={s.label}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-sage hover:text-sage"
-                      >
-                        <SocialIcon name={s.icon} className="h-4 w-4" />
-                      </a>
-                    ) : (
-                      <span
-                        aria-label={`${s.label} (coming soon)`}
-                        title={`${s.label} — coming soon`}
-                        className="inline-flex h-10 w-10 cursor-default items-center justify-center rounded-full border border-ivory/10 text-ivory/35"
-                      >
-                        <SocialIcon name={s.icon} className="h-4 w-4" />
-                      </span>
-                    )}
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={s.label}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-sage hover:text-sage"
+                    >
+                      <SocialIcon name={s.icon} className="h-4 w-4" />
+                    </a>
                   </li>
-                )
-              })}
+                ))}
             </ul>
           </div>
 

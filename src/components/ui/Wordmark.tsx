@@ -11,15 +11,15 @@ interface WordmarkProps {
 }
 
 /**
- * Brand mark. The official logo (public/brand/genisoul-logo.svg) is used by
- * default; a lowercase typographic wordmark is retained as a fallback for
- * contexts where the logo cannot be used (e.g. dark backgrounds).
+ * Brand mark. The official logo is used by default: the forest version on
+ * light backgrounds, the ivory version (genisoul-logo-ivory.svg) on dark ones.
+ * A lowercase typographic wordmark is retained as a fallback.
  */
 export function Wordmark({ className, variant = 'logo', tone = 'forest', linked = true }: WordmarkProps) {
   const inner =
-    variant === 'logo' && tone === 'forest' ? (
+    variant === 'logo' ? (
       <img
-        src="/brand/genisoul-logo.svg"
+        src={tone === 'ivory' ? '/brand/genisoul-logo-ivory.svg' : '/brand/genisoul-logo.svg'}
         alt={site.name}
         width={1080}
         height={318}
