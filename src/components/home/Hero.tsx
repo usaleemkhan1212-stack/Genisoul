@@ -23,7 +23,7 @@ export function Hero() {
                 <span className="sm:whitespace-nowrap">
                   Helping <br className="sm:hidden" />
                   <RotatingWord words={heroWords} className="text-terracotta-deep" />
-                </span>
+                </span>{' '}
                 <br className="hidden sm:block" />
                 Live Their Best Lives.
               </span>
