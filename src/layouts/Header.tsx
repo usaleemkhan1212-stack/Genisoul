@@ -189,7 +189,7 @@ export function Header() {
               <div className="flex items-center justify-end gap-3">
                 <Link
                   to={routes.enquiry}
-                  className="group hidden items-center gap-3 rounded-full border border-forest bg-forest py-1.5 pl-5 pr-1.5 text-[0.8rem] font-medium uppercase tracking-[0.12em] text-ivory transition-[background-color,color] duration-300 ease-editorial hover:bg-transparent hover:text-forest sm:inline-flex"
+                  className="group hidden shrink-0 items-center gap-3 whitespace-nowrap rounded-full border border-forest bg-forest py-1.5 pl-5 pr-1.5 text-[0.8rem] font-medium uppercase tracking-[0.12em] text-ivory transition-[background-color,color] duration-300 ease-editorial hover:bg-transparent hover:text-forest sm:inline-flex"
                 >
                   Book a Consultation
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-terracotta text-white transition-transform duration-300 ease-editorial group-hover:rotate-45">

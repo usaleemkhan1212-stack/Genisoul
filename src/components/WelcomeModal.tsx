@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
-import { X } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight, X } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { photos } from '@/content/images'
 import { routes, site } from '@/content/site'
@@ -119,13 +119,17 @@ export function WelcomeModal() {
           <p className="mt-4 max-w-[36ch] text-[0.98rem] leading-relaxed text-charcoal/80">
             Psychology, child development and family wellbeing support — in person in Lahore and online across Pakistan, in Urdu and English.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button to={routes.enquiry} arrow size="md" className="w-full sm:w-auto">
+          <div className="mt-7 flex flex-col items-start gap-4">
+            <Button to={routes.enquiry} arrow size="md" className="w-full whitespace-nowrap sm:w-auto">
               Book a consultation
             </Button>
-            <Button to={routes.services} variant="secondary" size="md" className="w-full sm:w-auto">
+            <Link
+              to={routes.services}
+              className="group/explore inline-flex items-center gap-2 text-[0.82rem] font-medium uppercase tracking-[0.14em] text-forest transition-colors hover:text-terracotta-deep"
+            >
               Explore our services
-            </Button>
+              <ArrowRight aria-hidden className="h-3.5 w-3.5 transition-transform duration-300 group-hover/explore:translate-x-1" />
+            </Link>
           </div>
           <p className="mt-6 hidden font-serif text-[1.05rem] italic text-forest/70 md:block">{site.tagline}</p>
         </div>
